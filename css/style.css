@@ -1,0 +1,520 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    /* max-width: 1600px; */
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 220px 300px 1fr;
+    gap: 20px;
+    min-height: calc(100vh - 40px);
+}
+
+h1 {
+    text-align: center;
+    color: #667eea;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.section {
+    margin-bottom: 5px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 1px solid #e9eaf2;
+    border-right: 1px solid #e9eaf2;
+}
+
+.section h2 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.control-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.control-btnok {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 0px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    font-size: 12px;
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-filter {
+    font-size: 12px;
+    background: #ed8936;
+    color: white;
+}
+
+.btn-filter:hover {
+    background: #dd6b20;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-success {
+    background: #48bb78;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #38a169;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: #f56565;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #e53e3e;
+    transform: translateY(-2px);
+}
+
+.btn-warning {
+    background: #ed8936;
+    color: white;
+}
+
+.btn-warning:hover {
+    background: #dd6b20;
+    transform: translateY(-2px);
+}
+
+.device-list {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.device-item {
+    padding: 15px;
+    background: white;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.device-item:hover {
+    border-color: #667eea;
+    transform: translateX(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.device-item.connected {
+    border-color: #48bb78;
+    background: #f0fff4;
+}
+
+.device-name {
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.device-info {
+    font-size: 13px;
+    color: #718096;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.signal-strength {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.signal-bar {
+    display: inline-block;
+    width: 6px;
+    height: 14px;
+    background: #cbd5e0;
+    border-radius: 2px;
+    margin-left: 2px;
+}
+
+.signal-bar.active {
+    background: #48bb78;
+}
+
+.status-indicator {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.status-connected {
+    background: #48bb78;
+    animation: pulse 2s infinite;
+}
+
+.status-disconnected {
+    background: #f56565;
+}
+
+.status-scanning {
+    background: #ed8936;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(72, 187, 120, 0.7); }
+    50% { opacity: 0.8; box-shadow: 0 0 0 10px rgba(72, 187, 120, 0); }
+}
+
+.data-section {
+    display: none;
+}
+
+.data-section.active {
+    display: block;
+}
+
+.log-box {
+    background: #1a202c;
+    color: #68d391;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 200px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.log-entry {
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+
+.log-entry.sent {
+    color: #63b3ed;
+}
+
+.log-entry.received {
+    color: #68d391;
+}
+
+.log-entry.system {
+    color: #f6ad55;
+}
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    resize: vertical;
+    min-height: 100px;
+    font-family: 'Courier New', monospace;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.info-text {
+    background: #e6fffa;
+    padding: 12px;
+    border-radius: 8px;
+    color: #234e52;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.uuid-info {
+    background: #fef5e7;
+    padding: 12px;
+    border-radius: 8px;
+    color: #744210;
+    font-size: 12px;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+
+/* 新增：设备信息展示面板样式 */
+.info-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.info-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 1px solid #e9eaf2;
+    border-right: 1px solid #e9eaf2;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.info-card-label {
+    font-size: 12px;
+    color: #718096;
+    margin-bottom: 5px;
+}
+.info-card-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2d3748;
+}
+/* 电芯电压样式 */
+.cell-voltage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+.cell-item {
+    background: #f7fafc;
+    padding: 8px;
+    border-radius: 6px;
+    text-align: center;
+}
+.cell-name {
+    font-size: 12px;
+    color: #4a5568;
+}
+.cell-val {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2d3748;
+}         
+/* 电芯温度样式 */
+.temp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+.temp-item {
+    background: #f7fafc;
+    padding: 8px;
+    border-radius: 6px;
+    text-align: center;
+}
+.temp-name {
+    font-size: 12px;
+    color: #4a5568;
+}
+.temp-val {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+/* 告警状态颜色定义 */
+.status-normal {
+    color: #48bb78; /* 默认深灰色/黑色 */
+}
+.status-warning-low {
+    color: #f07aff; /* 橙色：下限告警 */
+    font-weight: 700;
+}
+.status-warning-high {
+    color: #e53e3e; /* 红色：上限告警 */
+    font-weight: 700;
+}
+.status-unknown {
+    color: #a0aec0; /* 灰色：未知状态 */
+}
+
+/* 为了美观，给告警项增加轻微的背景提示（可选） */
+.cell-item.normal { border-bottom: 1px solid #48bb78; }
+.cell-item.warn-low { border-bottom: 1px solid #f07aff; }
+.cell-item.warn-high { border-bottom: 1px solid #e53e3e; }
+.temp-item.normal { border-bottom: 1px solid #48bb78; }
+.temp-item.warn-low { border-bottom: 1px solid #f07aff; }
+.temp-item.warn-high { border-bottom: 1px solid #e53e3e; }
+
+
+#alarm-events-list {
+    word-break: break-all;
+}
+.alarm-tag {
+    display: inline-block;
+    background: #fff5f5;
+    border: 1px solid #feb2b2;
+    color: #c53030;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    font-size: 12px;
+}
+.no-alarm-text {
+    color: #48bb78; /* 绿色表示正常 */
+}
+
+/* 电芯卡片内的状态标签容器 */
+.cell-status-row {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 4px;
+    height: 18px; /* 固定高度防止抖动 */
+}
+
+/* 状态标签基础样式 */
+.status-badge {
+    font-size: 10px;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* 均衡状态样式 - 蓝色 */
+.badge-balance {
+    background-color: #ebf8ff;
+    color: #2b6cb0;
+    border: 1px solid #bee3f8;
+}
+
+/* 断线状态样式 - 红色 */
+.badge-disconnect {
+    background-color: #fff5f5;
+    color: #c53030;
+    border: 1px solid #feb2b2;
+}
+
+
+.connect-btn {
+    padding: 6px 16px;
+    font-size: 12px;
+}
+
+.no-support {
+    background: #fed7d7;
+    color: #c53030;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* 三栏布局专属样式 */
+.sidebar-col {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px 15px;
+    border-right: 1px solid #e9eaf2;
+}
+.sidebar-title {
+    text-align: center;
+    color: #667eea;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+.sidebar-menu-item {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4a5568;
+    transition: all 0.3s;
+}
+.sidebar-menu-item.active {
+    background: #667eea;
+    color: white;
+}
+.sidebar-menu-item:hover:not(.active) {
+    background: #e9ecef;
+    transform: translateX(3px);
+}
+.left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+}
+.right-col {
+    background: #fff;
+    border-radius: 12px;
+    padding: 0px;
+    overflow-y: auto;
+    max-height: calc(100vh - 80px);
+}
+/* 隐藏原全局大标题 */
+h1 {
+    display: none;
+}
+/* 适配右侧内容区滚动 */
+.right-col .section {
+    margin-bottom: 20px;
+}
